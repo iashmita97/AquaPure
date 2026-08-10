@@ -1,53 +1,60 @@
 # 💧 AquaPure — AI-Powered Water Quality Prediction
 
-AquaPure is a machine learning web app that predicts whether water is safe
-to drink based on 9 standard water-quality test readings (pH, hardness,
-turbidity, chloramines, etc.). It gives an instant prediction with a
-confidence score and explains which factors influenced the result.
+> A machine learning-powered Streamlit application for preliminary water potability assessment.
 
-## Why this project?
-Lab-based water potability testing is slow and not always accessible.
-AquaPure demonstrates how a trained ML model can give an instant first-pass
-screening based on values a user could get from basic test strips/sensors —
-useful as a lightweight decision-support tool for households, students, or
-field workers doing preliminary checks.
+AquaPure analyzes **9 water-quality parameters** and uses a **Random Forest Classifier** to predict whether a water sample is **Potable** or **Not Potable**.
 
-## How it works
-1. **Data**: A domain-informed dataset was generated using WHO/EPA safe
-   drinking-water thresholds (e.g., pH 6.5–8.5, turbidity < 6 NTU) with
-   realistic noise added, so labels reflect real safety standards while the
-   dataset remains non-trivial for a model to learn from.
-2. **Model**: A `RandomForestClassifier` (scikit-learn) is trained on the
-   9 features to classify water as Potable / Not Potable. Random Forest was
-   chosen for its robustness to noisy inputs and because it provides
-   feature importances — letting the app explain *why* it made a decision.
-3. **App**: A Streamlit interface lets users adjust sliders for each
-   reading and get an instant prediction, confidence %, top influencing
-   factors, and any readings that breach standard safety limits.
+The application also provides a prediction confidence score, highlights influential factors, and identifies readings that may exceed defined safety thresholds.
 
-## Tech Stack
-- Python
-- scikit-learn (Random Forest)
-- Pandas / NumPy
-- Streamlit (UI + deployment)
+## 🚀 Live Demo
 
-## Model Performance
-- ~80% test accuracy
-- Top predictive features: pH, Chloramines, Turbidity
+🌐 **[Launch AquaPure](https://aquapure-iashmita.streamlit.app/)**
 
-## Run locally
-```bash
-pip install -r requirements.txt
-python generate_data.py   # generates dataset
-python train_model.py     # trains and saves model
-streamlit run app.py      # launches the app
-```
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://aquapure-iashmita.streamlit.app/)
 
-## Deployment
-Deployed for free on **Streamlit Community Cloud** — connect this GitHub
-repo and Streamlit auto-builds and hosts the app with a public URL.
+---
 
-## Future Improvements
-- Swap synthetic data for a real, licensed water-quality dataset
-- Add a map-based feature for regional water quality trends
-- Integrate an LLM to generate natural-language safety reports
+## ✨ Features
+
+- 💧 **Water Potability Prediction** — Classifies water as Potable or Not Potable
+- 🤖 **Random Forest Model** — Machine learning classification using Scikit-learn
+- 🎛️ **Interactive Inputs** — Adjust water-quality parameters using Streamlit controls
+- 🎯 **Confidence Score** — Displays the model's prediction confidence
+- 🔍 **Prediction Explanation** — Shows influential features using feature importance
+- ⚠️ **Safety Checks** — Highlights readings that may exceed defined safety limits
+- 🌐 **Live Deployment** — Publicly available through Streamlit Community Cloud
+
+---
+
+## 🧪 Water Quality Parameters
+
+AquaPure uses 9 standard water-quality measurements:
+
+| Parameter | Unit |
+|---|---|
+| pH | pH scale |
+| Hardness | mg/L |
+| Total Dissolved Solids | ppm |
+| Chloramines | ppm |
+| Sulfate | mg/L |
+| Conductivity | μS/cm |
+| Organic Carbon | ppm |
+| Trihalomethanes | μg/L |
+| Turbidity | NTU |
+
+---
+
+## 🧠 How It Works
+
+```text
+Water Quality Inputs
+        ↓
+Feature Processing
+        ↓
+Random Forest Classifier
+        ↓
+Potable / Not Potable
+        ↓
+Confidence Score
+        ↓
+Feature Importance + Safety Analysis
